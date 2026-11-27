@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doteuu — dot.</title>
+  <meta name="description" content="Doteuu(도트)가 만드는 마인크래프트 서버·배포·런처 도구 모음, dot. — Everything starts with a dot.">
+  <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121411" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://doteuu.com/">
+  <meta property="og:title" content="Doteuu — dot.">
+  <meta property="og:description" content="Everything starts with a dot. 마인크래프트 서버를 띄우고, 배포하고, 플레이어의 게임까지 맞춰 주는 가벼운 도구들.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://doteuu.com/">
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-2: #eeede6;
+      --text: #1b1d19;
+      --muted: #5d6258;
+      --line: #dddcd3;
+      --key: #4b7a35;
+      --key-soft: #e3ecd9;
+      --key-text: #2f5320;
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121411;
+        --surface: #1b1e19;
+        --surface-2: #23271f;
+        --text: #ecede7;
+        --muted: #a3a99c;
+        --line: #2f342b;
+        --key: #8fc070;
+        --key-soft: #26331e;
+        --key-text: #b5dc9b;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--key-text); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 480px) { .wrap { padding: 0 16px; } }
+
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .mark { display: inline-flex; align-items: baseline; gap: 1px; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .mark i { display: inline-block; width: .34em; height: .34em; border-radius: 50%; background: var(--key); margin-left: .06em; font-style: normal; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 20px; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 56px; }
+    .hero h1 { margin: 0; font-size: clamp(56px, 13vw, 132px); line-height: .95; letter-spacing: -0.05em; font-weight: 800; }
+    .hero h1 i { display: inline-block; width: .22em; height: .22em; border-radius: 50%; background: var(--key); margin-left: .04em; font-style: normal; }
+    .slogan { margin: 22px 0 0; font-size: clamp(20px, 3.4vw, 28px); font-weight: 650; letter-spacing: -0.01em; }
+    .lead { margin: 14px 0 0; max-width: 40em; color: var(--muted); font-size: 17px; }
+    .lead-en { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+    section { padding: 40px 0; }
+    h2 { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    .card { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+    .card h3 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
+    .card .ko { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .card p { margin: 12px 0 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+    .chip.key { background: var(--key-soft); color: var(--key-text); font-weight: 600; }
+
+    .flow { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+    .flow svg { display: block; width: 100%; height: auto; }
+    .flow .node rect { fill: var(--surface-2); }
+    .flow .node.main rect { fill: var(--key-soft); }
+    .flow text { fill: var(--text); font: 600 15px "Pretendard", -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+    .flow text.sub { fill: var(--muted); font-weight: 500; font-size: 12.5px; }
+    .flow .edge { stroke: var(--key); stroke-width: 2; fill: none; }
+    .flow .head { fill: var(--key); }
+    .flow-note { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+    .flow-list { display: none; margin: 0; padding: 0; list-style: none; }
+    .flow-list li { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+    .flow-list li + li { margin-top: 10px; }
+    .flow-list b { display: block; }
+    .flow-list span { color: var(--muted); font-size: 14px; }
+    .flow-list li.main { background: var(--key-soft); }
+    @media (max-width: 560px) {
+      .flow svg { display: none; }
+      .flow-list { display: block; }
+    }
+
+    .principles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 720px) { .principles { grid-template-columns: minmax(0, 1fr); } }
+    .principles li { background: var(--surface); border-radius: var(--radius); padding: 20px 22px; }
+    .principles b { display: block; font-size: 17px; margin-bottom: 4px; }
+    .principles span { color: var(--muted); }
+
+    .status { background: var(--key-soft); color: var(--key-text); border-radius: var(--radius); padding: 22px 24px; }
+    .status b { color: var(--text); }
+
+    footer { padding: 48px 0 56px; color: var(--muted); font-size: 13.5px; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="/" aria-label="Doteuu 홈">dot<i aria-hidden="true"></i></a>
+      <nav aria-label="바로 가기">
+        <a href="#products">제품</a>
+        <a href="#principles">원칙</a>
+        <a href="https://github.com/Doteuu-Graphics">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" aria-label="dot.">dot<i aria-hidden="true"></i></h1>
+        <p class="slogan">Everything starts with a dot.</p>
+        <p class="lead">마인크래프트 서버를 띄우고, 배포하고, 플레이어의 게임까지 맞춰 주는 가벼운 도구들.
+          <b>Doteuu</b>(발음: 도트)는 서버를 여는 사람과 그 서버에서 노는 사람 모두가 설정보다 게임에 더 집중하도록 <b>dot.</b> 제품군을 만듭니다.</p>
+        <p class="lead-en" lang="en">Lightweight tools to run Minecraft servers, ship their setup, and keep every player in sync.</p>
+      </section>
+
+      <section id="products" aria-labelledby="products-title">
+        <h2 id="products-title">dot. 제품군</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Dot Server Engine</h3>
+            <div class="ko">도트 서버 엔진 · 서버 관리자를 위해</div>
+            <p>서버 설치·구동·관리·모니터링·백업·복원을 한 곳에서. 공식 서버를 받아 바로 띄우고, 다른 기기의 브라우저에서도 같은 화면으로 관리합니다.</p>
+            <div class="meta"><span class="chip key">개발 중</span><span class="chip">Windows</span><span class="chip">Bedrock</span></div>
+          </article>
+          <article class="card">
+            <h3>Dot Publisher</h3>
+            <div class="ko">도트 퍼블리셔 · 서버 관리자를 위해</div>
+            <p>서버와 클라이언트의 모드·설정을 한 번만 정의하면, 서버용·플레이어용 배포 명세를 함께 만들어 원하는 저장소에 올립니다.</p>
+            <div class="meta"><span class="chip">기획</span></div>
+          </article>
+          <article class="card">
+            <h3>Dot Launcher</h3>
+            <div class="ko">도트 런처 · 플레이어를 위해</div>
+            <p>서버가 정한 모드·설정·리소스팩을 자동으로 받아 맞추고 게임을 실행합니다. 파일은 해시로 검사해 망가진 것만 다시 받습니다.</p>
+            <div class="meta"><span class="chip">기획</span><span class="chip">Java</span></div>
+          </article>
+          <article class="card">
+            <h3>Dot Core</h3>
+            <div class="ko">공개 명세 · 개발자를 위해</div>
+            <p>세 제품이 함께 쓰는 공개 파일 명세(<code>server-manifest</code> · <code>client-manifest</code> · <code>distribution</code>)와 공통 코드. 다른 도구도 같은 명세를 쓸 수 있습니다.</p>
+            <div class="meta"><span class="chip key">명세 v1 초안</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="flow-title">
+        <h2 id="flow-title">함께 쓰면</h2>
+        <div class="flow">
+          <svg viewBox="0 0 720 250" role="img" aria-labelledby="flow-desc">
+            <desc id="flow-desc">Dot Publisher가 server-manifest.json을 Dot Server Engine에, client-manifest.json과 distribution.json을 Dot Launcher에 보낸다. 서버 엔진은 서버를, 런처는 플레이어의 게임을 맞춘다.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <g class="node main"><rect x="10" y="90" width="170" height="70" rx="14"/><text x="95" y="122" text-anchor="middle">Dot Publisher</text><text class="sub" x="95" y="142" text-anchor="middle">한 번 정의</text></g>
+            <g class="node"><rect x="330" y="20" width="190" height="70" rx="14"/><text x="425" y="52" text-anchor="middle">Dot Server Engine</text><text class="sub" x="425" y="72" text-anchor="middle">서버에 적용</text></g>
+            <g class="node"><rect x="330" y="160" width="190" height="70" rx="14"/><text x="425" y="192" text-anchor="middle">Dot Launcher</text><text class="sub" x="425" y="212" text-anchor="middle">플레이어 게임에 적용</text></g>
+            <g class="node"><rect x="600" y="20" width="110" height="70" rx="14"/><text x="655" y="60" text-anchor="middle">서버</text></g>
+            <g class="node"><rect x="600" y="160" width="110" height="70" rx="14"/><text x="655" y="200" text-anchor="middle">플레이어</text></g>
+            <path class="edge" d="M180,115 C250,115 260,55 328,55" marker-end="url(#arrow)"/>
+            <path class="edge" d="M180,135 C250,135 260,195 328,195" marker-end="url(#arrow)"/>
+            <path class="edge" d="M520,55 L598,55" marker-end="url(#arrow)"/>
+            <path class="edge" d="M520,195 L598,195" marker-end="url(#arrow)"/>
+            <text class="sub" x="222" y="58" text-anchor="middle">server-manifest</text>
+            <text class="sub" x="222" y="204" text-anchor="middle">client-manifest</text>
+          </svg>
+          <ol class="flow-list" aria-hidden="true">
+            <li class="main"><b>Dot Publisher</b><span>서버와 플레이어 구성을 한 번 정의</span></li>
+            <li><b>↓ server-manifest → Dot Server Engine</b><span>서버에 모드·팩을 적용</span></li>
+            <li><b>↓ client-manifest → Dot Launcher</b><span>플레이어 게임을 같은 구성으로 맞춤</span></li>
+          </ol>
+        </div>
+        <p class="flow-note">각 제품은 혼자서도 완전합니다. 함께 쓰면 서버와 모든 플레이어의 실행 환경이 하나의 명세로 맞춰집니다.</p>
+      </section>
+
+      <section id="principles" aria-labelledby="principles-title">
+        <h2 id="principles-title">우리가 지키는 것</h2>
+        <ul class="principles">
+          <li><b>따로 써도 완전하게</b><span>제품끼리는 공개된 파일 명세와 인증된 API로만 연결합니다. 하나만 써도 핵심 기능이 모두 동작합니다.</span></li>
+          <li><b>서버가 주인공</b><span>관리 도구가 마인크래프트 서버의 자원을 빼앗지 않도록, 할 일이 없을 때는 아무것도 하지 않게 만듭니다.</span></li>
+          <li><b>공식 출처만, 동의는 사람이</b><span>게임과 서버 파일은 공식 출처에서만 받고, EULA에 대신 동의하지 않습니다.</span></li>
+          <li><b>내 데이터는 내 것</b><span>토큰은 운영체제의 보호 저장소에, 백업은 암호화해서, 클라우드 권한은 필요한 만큼만 씁니다.</span></li>
+        </ul>
+      </section>
+
+      <section aria-label="진행 상황">
+        <div class="status"><b>아직 정식 출시 전입니다.</b> 저장소와 내려받기는 준비되는 대로 차례로 공개합니다.</div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="row">
+        <span>© 2026 Doteuu · <a href="https://github.com/Doteuu-Graphics">github.com/Doteuu-Graphics</a></span>
+        <span lang="en">Not an official Minecraft product. Not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
