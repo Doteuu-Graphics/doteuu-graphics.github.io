@@ -79,6 +79,8 @@
     .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
     .chip.key { background: var(--key-soft); color: var(--key-text); font-weight: 600; }
+    .repo { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--key-text); text-decoration: none; padding: 3px 2px; }
+    .repo:hover { text-decoration: underline; }
 
     .flow { background: var(--surface); border-radius: var(--radius); padding: 24px; }
     .flow svg { display: block; width: 100%; height: auto; }
@@ -141,25 +143,25 @@
             <h3>Dot Server Engine</h3>
             <div class="ko">도트 서버 엔진 · 서버 관리자를 위해</div>
             <p>서버 설치·구동·관리·모니터링·백업·복원을 한 곳에서. 공식 서버를 받아 바로 띄우고, 다른 기기의 브라우저에서도 같은 화면으로 관리합니다.</p>
-            <div class="meta"><span class="chip key">개발 중</span><span class="chip">Windows</span><span class="chip">Bedrock</span></div>
+            <div class="meta"><span class="chip key">개발 중</span><span class="chip">Windows</span><span class="chip">Bedrock · Java</span><a class="repo" href="https://github.com/Doteuu-Graphics/Doteuu_ServerEngine">GitHub →</a></div>
           </article>
           <article class="card">
             <h3>Dot Publisher</h3>
             <div class="ko">도트 퍼블리셔 · 서버 관리자를 위해</div>
-            <p>서버와 클라이언트의 모드·설정을 한 번만 정의하면, 서버용·플레이어용 배포 명세를 함께 만들어 원하는 저장소에 올립니다.</p>
-            <div class="meta"><span class="chip">기획</span></div>
+            <p>서버와 클라이언트의 모드·설정·공지를 한 번만 정의하면, 서버용·플레이어용 배포 명세를 함께 만들어 원하는 저장소에 올립니다.</p>
+            <div class="meta"><span class="chip key">개발 중</span><a class="repo" href="https://github.com/Doteuu-Graphics/Doteuu_Publisher">GitHub →</a></div>
           </article>
           <article class="card">
             <h3>Dot Launcher</h3>
             <div class="ko">도트 런처 · 플레이어를 위해</div>
             <p>서버가 정한 모드·설정·리소스팩을 자동으로 받아 맞추고 게임을 실행합니다. 파일은 해시로 검사해 망가진 것만 다시 받습니다.</p>
-            <div class="meta"><span class="chip">기획</span><span class="chip">Java</span></div>
+            <div class="meta"><span class="chip key">개발 중</span><span class="chip">Java</span><a class="repo" href="https://github.com/Doteuu-Graphics/Doteuu_Launcher">GitHub →</a></div>
           </article>
           <article class="card">
             <h3>Dot Core</h3>
             <div class="ko">공개 명세 · 개발자를 위해</div>
             <p>세 제품이 함께 쓰는 공개 파일 명세(<code>server-manifest</code> · <code>client-manifest</code> · <code>distribution</code>)와 공통 코드. 다른 도구도 같은 명세를 쓸 수 있습니다.</p>
-            <div class="meta"><span class="chip key">명세 v1 초안</span></div>
+            <div class="meta"><span class="chip key">명세 v1 초안</span><a class="repo" href="https://github.com/Doteuu-Graphics/Doteuu_Core">GitHub →</a></div>
           </article>
         </div>
       </section>
@@ -204,7 +206,7 @@
       </section>
 
       <section aria-label="진행 상황">
-        <div class="status"><b>아직 정식 출시 전입니다.</b> 저장소와 내려받기는 준비되는 대로 차례로 공개합니다.</div>
+        <div class="status"><b>아직 정식 출시 전입니다.</b> 저장소는 모두 공개돼 있고, 첫 정식 버전과 내려받기를 준비하고 있습니다.</div>
       </section>
     </main>
 
